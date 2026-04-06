@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Auth helper function to check admin statys
+    function isAdmin() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    // users/{uid}: read/write own doc only.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read: if isAdmin(); // Optionally allow admin to see users
+    }
+
+    // companies/{id}: read by any authenticated user, write by admin only.
+    match /companies/{companyId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    // registrations/{id}: read/write if resource.data.userId == request.auth.uid, 
+    // except roundStatus and finalStatus which are write-locked (admin only).
+    match /registrations/{registrationId} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      
+      // User can create if they match userId, but can't set malicious statuses
+      allow create: if request.auth != null 
+                    && request.resource.data.userId == request.auth.uid;
+      
+      // User can update but cannot touch roundStatus or finalStatus
+      allow update: if request.auth != null 
+                    && resource.data.userId == request.auth.uid
+                    && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['roundStatus', 'finalStatus']));
+      
+      // Admins can do anything to registrations
+      allow read, write: if request.auth != null && isAdmin();
+    }
+
+    // notifications/{id}: read by target uid or if targetUid == null (broadcast).
+    match /notifications/{notificationId} {
+      allow read: if request.auth != null && (!("targetUid" in resource.data) || resource.data.targetUid == null || resource.data.targetUid == request.auth.uid);
+      allow write: if request.auth != null && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "702324240719",
+    "project_id": "careerx-8b7ef",
+    "storage_bucket": "careerx-8b7ef.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:702324240719:android:041dbb1ee310ef37b0d53a",
+        "android_client_info": {
+          "package_name": "com.example.careerx"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "702324240719-u51np5rm5ad7k5oisikoadq9ngbak66f.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxr2X04OFg7E0kkb8meedmievBKUWhlX8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "702324240719-u51np5rm5ad7k5oisikoadq9ngbak66f.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
